@@ -211,8 +211,8 @@ header { border-bottom: 1px solid #edf0f3; }
 
 .card .project-role { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: #255c87; }
 .projects-more { display: flex; justify-content: center; margin-top: 28px; }
-.more-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border: 1px solid #acbdca; border-radius: 6px; color: #183a57; font-weight: 600; }
-.more-button:hover { background: #eef4f8; }
+.more-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border: 1px solid #255c87; border-radius: 6px; background: #255c87; color: #fff; font-weight: 600; }
+.more-button:hover { background: #183e60; border-color: #183e60; }
 .products-intro { padding: 48px 0 28px; }
 .products-intro h1 { margin: 12px 0 8px; }
 .products-intro p { max-width: 65ch; color: var(--quiet); }
