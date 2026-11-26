@@ -1,0 +1,182 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프로젝트 | 고석수</title><link rel="stylesheet" href="pages.css"></head><body><header><a class="brand" href="index.html">SEOKSOO</a><nav><a href="index.html#projects" data-ko="프로젝트" data-en="Projects">프로젝트</a><a href="index.html#experience" data-ko="경력" data-en="Experience">경력</a><a href="about.html" data-ko="소개" data-en="About">소개</a><button id="language">EN ↗</button></nav></header><main><a class="back" href="index.html#projects" data-ko="← 전체 프로젝트" data-en="← All projects">← 전체 프로젝트</a><section class="hero"><div class="eyebrow" id="projectMeta"></div><h1 id="projectTitle"></h1><p id="projectSummary"></p></section><figure class="case-cover"><img id="case-cover" width="1200" height="800" alt="" decoding="async"></figure><section class="overview"><div><h2 data-ko="프로젝트 정보" data-en="Project details">프로젝트 정보</h2></div><div><div class="facts"><div><small data-ko="소속 및 역할" data-en="Company & role">소속 및 역할</small><strong id="facts"></strong></div></div></div></section><section class="story"><h2 data-ko="어떻게 진행했는지" data-en="How I approached the project">어떻게 진행했는지</h2><div class="story-grid"><div><h3 data-ko="맥락과 과제" data-en="Context & challenge">맥락과 과제</h3><p id="context"></p></div><div><h3 data-ko="역할과 접근" data-en="Role & approach">역할과 접근</h3><p id="approach"></p></div><div><h3 data-ko="결과" data-en="Outcome">결과</h3><p id="outcome"></p></div></div><div class="decision-note"><h3 data-ko="범위를 정한 기준" data-en="How I set the scope">범위를 정한 기준</h3><p id="decision"></p></div></section><section class="case-insight" aria-labelledby="insight-title">
+  <p class="case-insight-label" data-ko="이 프로젝트에서 배운 점" data-en="What I learned">이 프로젝트에서 배운 점</p>
+  <h2 id="insight-title"></h2>
+  <p id="insight-body"></p>
+</section><section class="case-source" id="case-source" aria-labelledby="case-source-title" hidden>
+<h2 id="case-source-title" data-ko="관련 보도" data-en="Press coverage">관련 보도</h2>
+<ul class="press-list" id="source-items"></ul>
+</section><div class="next"><a id="nextProject" href="#" data-ko="다음 프로젝트 보기 →" data-en="Next project →">다음 프로젝트 보기 →</a><a href="index.html#projects" data-ko="전체 프로젝트로 돌아가기 ↗" data-en="Back to all projects ↗">전체 프로젝트로 돌아가기 ↗</a></div></main><footer><div><span>LET'S CONNECT</span><h2 data-ko="제품 기획이나 협업에 대해 이야기해요" data-en="Let’s talk about product work">제품 기획이나 협업에 대해 이야기해요</h2></div><a href="mailto:doubreath@naver.com">doubreath@naver.com ↗</a></footer><script src="projects-data.js"></script><script>
+const specifics=[
+['100여 개국의 사용자와 국가별 조직·권한을 고려해야 하는 글로벌 교육 플랫폼 구축 과제였습니다.','사업·디자인·개발·인프라와 외부 파트너의 요구를 조율해 베타 필수 기능과 후속 로드맵을 구분했습니다. 국가별 조직·권한, 과제 배정, 시간 기준과 3단계 데이터 이관 및 환경별 검증 계획을 설계했습니다.','품질 검증과 장애 대응 기준을 운영 전환 계획에 반영했습니다.'],
+['가입과 이용 과정의 이탈을 파악하고 제품 경험을 지속적으로 개선해야 했습니다.','Google Analytics와 Firebase로 이탈 지점 3곳을 찾고 UI 개선과 A/B 테스트를 로드맵에 반영했습니다. 사업 중요도, 개발 복잡도, 고객 영향을 기준으로 백로그를 운영했습니다.','MAU 42% 증가, 리텐션 28%p 상승을 기록했습니다.'],
+['콘텐츠·IP 분야의 사업 기회를 검토하고 실행할 신사업을 선택해야 했습니다.','시장성, 투자수익률과 실행 난이도를 기준으로 15개 사업모델을 검토하고 팀과 출시를 추진했습니다.','검토한 15개 사업모델 중 5개 사업을 팀과 함께 출시했습니다.'],
+['금융 고객의 다양한 요구를 제품 개선과 안정적인 서비스 운영으로 연결해야 했습니다.','삼성화재 바로통 등 영업지원 SCRM의 고객 요구, 일정, 산출물과 커뮤니케이션을 통합 관리하고 모바일 쿠폰 및 운세 서비스도 기획·운영했습니다.','고객 요구를 제품 개선과제로 전환하고 제품 포트폴리오를 확장했습니다.'],
+['모빌리티 앱 리뉴얼에서 제한된 일정에 맞는 출시 범위와 안정성이 필요했습니다.','사용자 인터뷰 15회와 사용성 테스트 8회를 실시해 기능을 36개에서 15개로 좁히고 11명 팀의 스크럼과 병목을 조율했습니다.','66일 만에 출시해 목표 대비 일정을 27% 단축하고 앱 충돌률을 4.2%에서 0.8%로 낮췄습니다.'],
+['번역 업무의 접수·배정·검수·전달 과정에 맞는 관리 시스템의 첫 출시 범위가 필요했습니다.','번역 업무 흐름을 살펴 번역 관리 시스템의 첫 출시 범위를 정의했습니다.','시스템 도입 후 프로젝트 관리 시간이 40% 줄었습니다.'],
+['보험 가입의 전환율을 높이고 온라인 결제 및 제휴 제품의 사용 흐름을 개선해야 했습니다.','결제 심사 쟁점을 파악해 계약 협상안을 제시하고, 가입 화면과 입력 흐름 및 하나카드 API 제휴 사용자 흐름을 설계했습니다.','가입 전환율은 12%에서 28%로, 평균 가입 시간은 8분에서 3분으로 개선됐고 제휴로 신규 고객 1,200명 유치에 기여했습니다.'],
+['걷기·기부 앱에서 사용자 행동을 측정하고 전환과 리텐션을 개선할 체계가 필요했습니다.','행동 이벤트 25개 이상과 8단계 전환 퍼널을 정의하고 A/B 테스트 8종을 실행했습니다.','리텐션은 18%에서 32%로 올랐고 기부 전환율은 52% 증가했습니다.'],
+['번역가의 작업과 웹툰 제작 과정에 맞는 도구 개선이 필요했습니다.','번역가 인터뷰와 작업 관찰을 바탕으로 토투스의 기능 정책을 설계하고 파노플레이를 개선했습니다.','웹툰 제작 도구 개선으로 제작 시간이 30% 줄었습니다.'],
+['여러 면세점의 상품을 하나의 B2C 이커머스에서 제공할 제품 구조가 필요했습니다.','상품·주문·결제·운영 전 과정을 연결하는 기능 정책과 요구사항을 정의하고 사업·디자인·개발팀의 출시 범위를 조율했습니다.','상품부터 운영까지의 흐름과 제품·운영팀의 출시 기준을 정리했습니다.'],
+['광고주와 매체의 요구를 플랫폼 운영과 제품 개선에 반영해야 했습니다.','MobiX 제품 기획, 광고시장·경쟁 서비스 분석, 운영정책 수립과 파트너 요구 조율을 담당했습니다.','광고 플랫폼의 운영 기준과 제품 개선 체계를 정립했습니다.'],
+['모바일 콘텐츠의 제작과 유통, 서비스 운영을 연결해야 했습니다.','통신사 스타화보 서비스, Winc 모바일 페이지와 안드로이드 앱을 기획·운영하고 VOD 콘텐츠 제작과 편집을 관리했습니다.','콘텐츠 제작·배포와 모바일 서비스 운영 과정을 관리했습니다.']];
+const englishSpecifics = [["The platform needed to support organizations and permissions across around 100 countries.", "Aligned business, design, engineering, infrastructure and external partners on beta scope and the roadmap. Defined assignment rules, local time handling and a three-step migration plan.", "Set quality verification and incident response criteria for the operational handover."], ["The team needed to understand where users dropped out of registration and use.", "Used Google Analytics and Firebase to identify three drop-off points. Prioritized interface changes and A/B tests in the roadmap.", "Monthly active users rose 42%, and retention increased by 28 percentage points."], ["The team needed to choose which content and intellectual property businesses to launch.", "Evaluated 15 models against market potential, return on investment and delivery complexity.", "Launched five of the 15 opportunities with the team."], ["Financial clients needed changes to their sales support tools and ongoing service operations.", "Coordinated requirements, schedules and deliverables for client tools including Samsung Fire & Marine Insurance’s sales support platform. Also planned and operated mobile content and coupon services.", "Turned client requests into product improvements and expanded the product portfolio."], ["The mobility app needed a reliable relaunch with a limited delivery window.", "Ran 15 interviews and eight usability tests, reduced the scope from 36 features to 15 and coordinated delivery across an 11-person team.", "Shipped in 66 days, 27% ahead of the target. The crash rate fell from 4.2% to 0.8%."], ["A translation team needed one system to manage intake, assignment, review and delivery.", "Mapped the workflow and defined the first release of the translation management system.", "Project management time fell 40% after adoption."], ["The insurance product needed a simpler signup flow and support for online payments and partner integrations.", "Prepared options for payment negotiations and redesigned application screens and the Hana Card API partnership flow.", "Signup conversion rose from 12% to 28%, average signup time fell from eight minutes to three, and the partnership helped acquire 1,200 customers."], ["The walking and donation app needed a way to track behavior and improve retention and conversion.", "Defined more than 25 events and an eight-step funnel, and ran eight A/B tests.", "Retention rose from 18% to 32%, and donation conversion increased 52%."], ["Translation and webtoon production tools needed to fit the way creators worked.", "Interviewed translators and observed their work to define Totus feature policies and improve Panoplay.", "Webtoon production time fell 30%."], ["A single commerce service needed to carry products from multiple duty-free stores.", "Defined requirements and policies across catalog, ordering, payments and operations. Aligned business, design and engineering on launch scope.", "Established the end-to-end workflow and launch criteria."], ["MobiX needed to turn publisher and advertiser requirements into product priorities.", "Planned the platform, analyzed competing services and defined operating policies with partners.", "Established the operating criteria and process for product improvements."], ["Mobile content production, distribution and operations needed to work together.", "Planned and operated carrier content, Winc mobile pages and Android apps, and coordinated video production and editing.", "Managed the workflow from content production through distribution and service operations."]];
+let lang=localStorage.getItem('portfolio-lang')||'ko';let id=Number(new URLSearchParams(location.search).get('id'));if(!Number.isInteger(id)||id<0||id>=projects.length)id=0;const p=projects[id];
+const decisions = [
+  [
+    "베타에 꼭 필요한 기능은 먼저 합의하고, 이후에 필요한 요청은 후속 로드맵으로 옮겼습니다. 국가별 시간 기준과 데이터 검증은 화면에 바로 드러나지 않지만 운영이 시작되면 영향을 주는 항목이었습니다.",
+    "I aligned stakeholders on what had to be in beta and moved later requests into the roadmap. Local time rules and data checks mattered at handover even though they were less visible in the interface."
+  ],
+  [
+    "이용 지표를 보고 찾아낸 개선 후보는 사업 중요도, 고객 영향, 개발 복잡도를 기준으로 나눴습니다. 한 번에 크게 바꾸기보다 2~3주 단위로 개선할 수 있는 범위를 정했습니다.",
+    "I ranked improvements from the funnel by business importance, customer impact and engineering complexity, then scoped updates we could deliver every two to three weeks."
+  ],
+  [
+    "사업마다 같은 기준을 적용해 기회를 비교했습니다. 출시 후보를 좁히는 단계에서 수익 가능성과 함께 팀이 실제로 실행할 수 있는지를 살폈습니다.",
+    "I used the same criteria to compare opportunities. In narrowing the launch shortlist, I considered what the team could deliver alongside revenue potential."
+  ],
+  [
+    "영업지원 시스템에서는 고객 요청을 일정과 산출물에 연결했습니다. 모바일 서비스에서는 콘텐츠와 운영 요구를 별도로 다루며 개선 과제를 정리했습니다.",
+    "For sales support systems, I tied client requests to schedules and deliverables. For mobile services, I also planned content and operational improvements."
+  ],
+  [
+    "무엇을 더 넣을지보다 첫 릴리스에서 미룰 항목을 정하는 일이 중요했습니다. 인터뷰와 테스트를 범위 결정에 사용한 뒤 11명 팀의 진행 상황과 병목을 살폈습니다.",
+    "The first release depended on deciding what to defer. I used interviews and usability tests to set the scope, then coordinated delivery and addressed bottlenecks with the 11-person team."
+  ],
+  [
+    "첫 버전의 범위를 정할 때 접수, 배정, 검수, 전달 담당자가 어떤 순서로 일을 넘기는지부터 정리했습니다. 도입 효과는 프로젝트 관리 시간으로 확인했습니다.",
+    "I scoped the first release around how work moved between intake, assignment, review and delivery. After rollout, we measured the time spent managing projects."
+  ],
+  [
+    "가입 경험에는 사용자가 입력하는 화면뿐 아니라 결제사 심사와 제휴 흐름도 영향을 줬습니다. 화면 개선과 파트너 협의를 함께 진행했습니다.",
+    "Signup depended on payment approval and partner flows as well as the form itself. I worked on the interface and coordinated with partners."
+  ],
+  [
+    "실험을 시작하기 전에 먼저 어떤 행동을 기록하고 어느 단계에서 전환을 측정할지 정했습니다. 그 기준으로 앱 이용과 기부 흐름을 나눠 살폈습니다.",
+    "Before experimenting, I defined what to track and where to measure conversion. That let us examine app engagement and the donation journey separately."
+  ],
+  [
+    "번역 SaaS에서는 번역가가 실제로 일하는 모습을 보고 기능 정책을 정했습니다. 웹툰 도구에서는 작업에 들어가는 시간을 기준으로 개선 결과를 확인했습니다.",
+    "For the translation product, I observed how translators worked before defining feature policies. For the webtoon tool, time spent on production was the measure of improvement."
+  ],
+  [
+    "여러 면세점의 상품을 하나의 흐름에 담으려면 고객의 구매 과정과 운영팀의 처리 과정이 맞물려야 했습니다. 두 관점을 묶어 출시 기준을 정리했습니다.",
+    "A service carrying products from multiple duty-free stores had to connect the buying experience with back-office handling. I brought both sides into the launch criteria."
+  ],
+  [
+    "매체와 광고주의 요구를 그대로 쌓아두면 실행 우선순위를 정하기 어렵습니다. 시장과 경쟁 서비스를 살피고, 요청을 운영 기준과 제품 개선 항목으로 나눴습니다.",
+    "Publisher and advertiser requests needed to be translated into actionable priorities. I reviewed the market and competing services and used those findings to define operating policies and product improvements."
+  ],
+  [
+    "통신사별 콘텐츠 배포와 모바일 서비스 운영을 함께 맡으면서, 콘텐츠를 만드는 단계부터 사용자가 만나는 화면까지 이어지는 과정을 관리했습니다.",
+    "Working across carrier distribution and mobile service operations, I managed the path from producing content to the screens where people encountered it."
+  ]
+];
+const pressSources = {"1": "<li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"머니투데이\" data-en=\"MoneyToday\">머니투데이</span><time datetime=\"2023-10-04\">2023.10.04</time></div><h4><a href=\"https://www.mt.co.kr/industry/2023/10/04/2023092715152948991\" data-ko=\"머니플렉스의 현대백화점 글로벌라운지 협업\" data-en=\"MoneyPlex launches at Hyundai Department Store\">머니플렉스의 현대백화점 글로벌라운지 협업</a></h4><p data-ko=\"무역센터점 글로벌라운지에 무인환전 키오스크가 도입됐습니다.\" data-en=\"A self-service exchange kiosk was introduced at the Trade Center branch.\">무역센터점 글로벌라운지에 무인환전 키오스크가 도입됐습니다.</p></li><li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"세계비즈\" data-en=\"Segye Biz\">세계비즈</span><time datetime=\"2023-12-04\">2023.12.04</time></div><h4><a href=\"https://m.segyebiz.com/newsView/20231204510173\" data-ko=\"코인트래빗 대표가 말하는 머니플렉스\" data-en=\"Cointravit’s founder on MoneyPlex\">코인트래빗 대표가 말하는 머니플렉스</a></h4><p data-ko=\"대표 인터뷰에서 외화 잔돈 환전의 불편과 무인환전 서비스를 시작한 배경을 설명합니다.\" data-en=\"The founder discusses the difficulty of exchanging leftover foreign currency and the origins of MoneyPlex.\">대표 인터뷰에서 외화 잔돈 환전의 불편과 무인환전 서비스를 시작한 배경을 설명합니다.</p></li><li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"서울경제TV\" data-en=\"Seoul Economic TV\">서울경제TV</span><time datetime=\"2023-07-05\">2023.07.05</time></div><h4><a href=\"https://www.sentv.co.kr/article/view/sentv202307050017\" data-ko=\"KB월렛 외화 잔돈 환전 서비스 제휴\" data-en=\"KB Wallet partnership for leftover foreign currency\">KB월렛 외화 잔돈 환전 서비스 제휴</a></h4><p data-ko=\"코인트래빗 등과의 제휴로 소액 외화를 KB월렛 포인트로 전환하는 서비스가 소개됐습니다.\" data-en=\"The report describes a partnership that let users convert small amounts of foreign currency into KB Wallet points.\">코인트래빗 등과의 제휴로 소액 외화를 KB월렛 포인트로 전환하는 서비스가 소개됐습니다.</p></li><li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"벤처스퀘어\" data-en=\"VentureSquare\">벤처스퀘어</span><time datetime=\"2023-10\">2023.10</time></div><h4><a href=\"https://www.venturesquare.net/901323/\" data-ko=\"코인트래빗 기술창업지원 프로그램 TIPS 선정\" data-en=\"Cointravit selected for the TIPS program\">코인트래빗 기술창업지원 프로그램 TIPS 선정</a></h4><p data-ko=\"무인환전 시스템을 개선하고 보급을 확대하려는 회사의 계획을 다룹니다.\" data-en=\"The report covers the company’s plans to improve and expand its self-service exchange system.\">무인환전 시스템을 개선하고 보급을 확대하려는 회사의 계획을 다룹니다.</p></li>", "4": "<li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"한국경제\" data-en=\"The Korea Economic Daily\">한국경제</span><time datetime=\"2025-05-13\">2025.05.13</time></div><h4><a href=\"https://www.hankyung.com/article/202505139578g\" data-ko=\"차봇 ‘내 차 구매’ 서비스 전면 개편\" data-en=\"Chabot overhauls its car-buying service\">차봇 ‘내 차 구매’ 서비스 전면 개편</a></h4><p data-ko=\"2022년 프로젝트 이후의 보도입니다. 차봇이 2025년에 공개한 차량 구매 서비스 개편을 다룹니다.\" data-en=\"Published after the 2022 project. The article covers Chabot’s 2025 update to its car-buying service.\">2022년 프로젝트 이후의 보도입니다. 차봇이 2025년에 공개한 차량 구매 서비스 개편을 다룹니다.</p></li>", "7": "<li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"대한민국 법원\" data-en=\"Courts of Korea\">대한민국 법원</span><time datetime=\"2020-04-03\">2020.04.03</time></div><h4><a href=\"https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=41&amp;seqNum=2514\" data-ko=\"빅워크가 걸음을 사회공헌에 연결하는 방식\" data-en=\"How Big Walk connects walking with giving\">빅워크가 걸음을 사회공헌에 연결하는 방식</a></h4><p data-ko=\"빅워크 대표 인터뷰에서 캠페인을 선택하고 걸음을 기부하는 서비스 구조를 소개합니다.\" data-en=\"An interview with Big Walk’s founder describes how users choose a campaign and donate their steps.\">빅워크 대표 인터뷰에서 캠페인을 선택하고 걸음을 기부하는 서비스 구조를 소개합니다.</p></li><li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"연합뉴스\" data-en=\"Yonhap News Agency\">연합뉴스</span><time datetime=\"2020-02-20\">2020.02.20</time></div><h4><a href=\"https://www.yna.co.kr/view/AKR20200220068600848\" data-ko=\"굿피플·빅워크, 걷기 캠페인 협약\" data-en=\"Good People and Big Walk partner on a walking campaign\">굿피플·빅워크, 걷기 캠페인 협약</a></h4><p data-ko=\"굿피플과 빅워크가 걷기 캠페인을 추진하기 위해 맺은 업무협약을 다룹니다.\" data-en=\"The article covers an agreement between Good People and Big Walk to run a walking campaign.\">굿피플과 빅워크가 걷기 캠페인을 추진하기 위해 맺은 업무협약을 다룹니다.</p></li><li class=\"press-item\"><div class=\"press-meta\"><span data-ko=\"경기도뉴스포털\" data-en=\"Gyeonggi News Portal\">경기도뉴스포털</span><time datetime=\"2020-10-26\">2020.10.26</time></div><h4><a href=\"https://gnews.gg.go.kr/news/news_detail.do?number=202010261514259244C056&amp;s_code=C056\" data-ko=\"빅워크 앱으로 참여한 걸음 기부 캠페인\" data-en=\"Joining a step donation campaign through Big Walk\">빅워크 앱으로 참여한 걸음 기부 캠페인</a></h4><p data-ko=\"재직 기간 이후의 캠페인입니다. 앱에 모인 걸음을 기부하는 참여 과정을 보여 줍니다.\" data-en=\"This campaign took place after my time at Big Walk. The report shows how people donated recorded steps through the app.\">재직 기간 이후의 캠페인입니다. 앱에 모인 걸음을 기부하는 참여 과정을 보여 줍니다.</p></li>"};
+const planningDetails = {
+  "1": [
+    "머니플렉스는 앱과 무인환전 키오스크를 함께 운영했습니다. 앱에서 발견한 이탈 지점을 바탕으로 사용자 인터뷰 12회를 진행하고, 주요 화면 4개에서 총 12개 변형을 비교했습니다. 개선 범위를 나눠 안드로이드와 iOS에 2~3주 간격으로 배포할 수 있게 정리했습니다.",
+    "MoneyPlex combined a mobile app with self-service exchange kiosks. After identifying where people dropped out of the app, I conducted 12 interviews and compared 12 variants across four key screens. I scoped the improvements for Android and iOS releases every two to three weeks."
+  ],
+  "4": [
+    "차봇드라이버 앱에서 사용자 인터뷰와 사용성 테스트 결과를 바탕으로 36개 기능 중 15개를 첫 출시 범위로 정했습니다. 기획·디자인·개발 사이에서 막히는 일을 일일 15분 스탠드업으로 확인하고, 우선순위와 일정에 반영했습니다.",
+    "For the Chabot Driver app, I used interviews and usability tests to narrow 36 features to 15 for the first release. A daily 15-minute stand-up surfaced blockers across planning, design, and engineering, so the team could adjust priorities and timing."
+  ],
+  "7": [
+    "빅워크에서는 걸음을 모으고 캠페인에 기부하는 행동을 8단계로 나눠 측정했습니다. 개선 후보 7개를 찾은 뒤 핵심 기능 3개를 대상으로 A/B 테스트 8개를 설계하고, 결과를 주간 리포트로 팀에 공유했습니다.",
+    "I mapped how people collected and donated steps into an eight-stage funnel. After identifying seven opportunities, I designed eight A/B tests across three core features and shared the results with the team in a weekly report."
+  ]
+};
+const insights = [
+  [
+    "운영 기준도 출시 범위입니다",
+    "Operating rules belong in the release scope",
+    "여러 국가에 한 번에 적용하는 제품이라면 베타 범위를 정할 때 권한과 시간 기준도 결정해야 합니다. 데이터 이관 검증에는 두 기준을 함께 넣어야 운영 전환 때 어떤 결과를 정상으로 볼지 합의할 수 있습니다.",
+    "In a rollout across countries, decide how permissions and local time work while scoping the beta. Include those rules in migration checks so the team can agree on what a successful handover looks like."
+  ],
+  [
+    "이탈 위치와 이탈 이유는 따로 확인합니다",
+    "Drop-off data tells you where to look",
+    "가입 흐름에서 이탈 지점을 찾으면 조사할 화면을 좁힐 수 있습니다. 그 화면에서 무슨 일이 있었는지는 인터뷰로 살피고, 수정안은 A/B 테스트로 비교하면 어떤 변경을 배포할지 결정하기 수월합니다.",
+    "Funnel data helps narrow the investigation to specific screens. Interviews help explain what happened there. Comparing screen changes in an A/B test gives the team a basis for choosing what to ship."
+  ],
+  [
+    "후보를 비교할 때 실행 난이도도 함께 봅니다",
+    "Compare the cost of executing each idea",
+    "15개 사업모델을 검토할 때 시장성과 수익 가능성을 실행 난이도와 함께 봤습니다. 후보마다 같은 기준을 적용하면 가능성이 큰 사업 가운데 팀이 착수할 수 있는 것부터 고를 수 있습니다.",
+    "I compared 15 models on market potential, expected returns, and delivery effort. Using the same criteria across candidates helped frame which promising opportunities the team could take on."
+  ],
+  [
+    "고객 요청은 완료 기준까지 정리합니다",
+    "Give client requests a definition of done",
+    "영업지원 시스템의 고객 요청을 일정과 산출물에 연결하면서, 요청을 받은 뒤 어떤 변경을 확인해야 하는지까지 정하는 게 중요했습니다. 담당자와 완료 기준이 분명하면 고객과 개발팀이 같은 변경을 두고 이야기할 수 있습니다.",
+    "Linking client requests to schedules and deliverables made the completion criteria important. Naming the owner and the change to verify gives the client and engineering team a common reference."
+  ],
+  [
+    "첫 출시에서 미룰 기능도 정합니다",
+    "Decide which features can wait",
+    "36개 기능을 15개로 줄이려면 어떤 기능을 미룰 수 있는지 팀이 설명할 수 있어야 했습니다. 인터뷰와 사용성 테스트 결과를 그 판단에 쓰면, 일정이 빠듯해져도 첫 출시 범위를 지킬 근거가 생깁니다.",
+    "Reducing scope from 36 features to 15 meant explaining what could wait. Interviews and usability tests gave the team a basis for protecting the first release scope when the schedule tightened."
+  ],
+  [
+    "일이 다음 담당자에게 넘어가는 순간을 봅니다",
+    "Look at where work changes hands",
+    "번역 프로젝트를 관리할 때 접수, 배정, 검수, 전달 사이에서 누가 다음 행동을 하는지부터 정리했습니다. 각 인계 시점에 필요한 정보가 분명해야 첫 버전이 줄여야 할 수작업을 고를 수 있습니다.",
+    "I mapped who takes the next action at intake, assignment, review, and delivery. Once each handoff is clear, the team can decide which manual steps the first release should remove."
+  ],
+  [
+    "가입과 결제는 한 흐름으로 봅니다",
+    "Treat signup and payment as one journey",
+    "보험 가입에서는 입력 화면 이후 결제와 제휴사 연동까지 이어져야 완료됩니다. 가입 완료율과 소요 시간을 함께 보면 더 많은 사람이 끝까지 도달했는지와 과정이 짧아졌는지를 각각 확인할 수 있습니다.",
+    "Insurance signup runs through the form, payment, and partner integration. Completion rate and time to complete answer two different questions: whether more people finished and whether it took them less time."
+  ],
+  [
+    "참여와 기부를 따로 측정합니다",
+    "Measure engagement and donation separately",
+    "걷기를 기록한 사람과 걸음을 기부한 사람은 서로 다른 단계에 있습니다. 두 행동을 따로 측정해두면, 앱을 더 자주 쓰게 된 변화와 실제 기부로 이어진 변화를 구분해 다음 실험을 정할 수 있습니다.",
+    "Recording a walk and donating steps are different actions. Tracking them separately helps the team see whether people came back more often, whether more people donated, and which step to test next."
+  ],
+  [
+    "제작 도구는 실제 작업 순서에서 출발합니다",
+    "Start with the way creators work",
+    "번역가 인터뷰와 작업 관찰을 통해 기능이 들어갈 위치를 판단했습니다. 웹툰 제작 도구에서는 제작 시간을 지표로 삼아 개선이 작업 과정에 어떤 차이를 만들었는지 확인했습니다.",
+    "I used interviews and observation to decide where features fit into a translator’s workflow. For the webtoon tool, production time gave us a way to see what the change meant for the work itself."
+  ],
+  [
+    "구매 화면과 주문 처리를 함께 검토합니다",
+    "Review checkout alongside order handling",
+    "여러 면세점의 상품을 한 서비스에서 판매하면 한 주문을 고객과 운영팀이 서로 다른 화면에서 봅니다. 구매 단계와 그 뒤의 처리 단계를 함께 정리하면, 출시 전에 각 단계의 담당자와 확인 기준을 맞출 수 있습니다.",
+    "Customers and operations staff see the same order through different screens. Mapping the purchase alongside order handling lets both teams agree on responsibilities and launch checks before release."
+  ],
+  [
+    "운영 정책으로 풀 수 있는 요청을 먼저 가릅니다",
+    "Separate policy changes from product changes",
+    "광고주와 매체의 요청을 검토할 때는 운영 기준을 정하면 풀리는 문제와 기능 변경이 필요한 문제를 나눠 봤습니다. 개발 범위를 정하기 전에 어떤 결정이 필요한지 드러나는 방식입니다.",
+    "When reviewing advertiser and publisher requests, I separated issues that called for an operating rule from those that needed a product change. That distinction clarified what needed a decision before scoping development."
+  ],
+  [
+    "콘텐츠의 배포 조건을 기획에 포함합니다",
+    "Account for distribution when planning content",
+    "같은 콘텐츠도 통신사 페이지와 앱에서 사용자가 만나는 방식이 달랐습니다. 콘텐츠를 기획할 때 매체별 형식과 운영 흐름을 함께 보면 제작 이후 전달이 어디서 막힐지 살피기 좋습니다.",
+    "People encountered the same content differently on carrier pages and in apps. Planning for each channel’s format and operating workflow helps identify where distribution may get blocked after production."
+  ]
+];
+function render(){const n=lang==='ko'?0:1;document.documentElement.lang=lang;document.querySelectorAll('[data-ko]').forEach(e=>e.textContent=e.dataset[lang]);document.querySelector('#language').textContent=lang==='ko'?'EN ↗':'KO ↗';document.querySelector('#projectTitle').textContent=p.h3[n];document.querySelector('#case-cover').src = 'covers/project-' + id + '.webp';
+document.querySelector('#decision').textContent = (planningDetails[id] ?? decisions[id])[n];
+const insight = insights[id];
+document.querySelector("#insight-title").textContent = insight[n];
+document.querySelector("#insight-body").textContent = insight[n + 2];
+const source = pressSources[id];
+if (source) {
+  document.querySelector('#case-source').hidden = false;
+  const list = document.querySelector('#source-items');
+  list.innerHTML = source;
+  list.querySelectorAll('[data-ko]').forEach(element => {
+    element.textContent = element.dataset[lang];
+  });
+}
+document.querySelector('#projectSummary').textContent=p.p[n];document.querySelector('#projectMeta').textContent=p.meta;document.querySelector('#facts').textContent=p.meta;const story = (lang === 'ko' ? specifics : englishSpecifics)[id];
+document.querySelector('#context').textContent=story[0];
+document.querySelector('#approach').textContent=story[1];
+document.querySelector('#outcome').textContent=story[2];
+document.title=p.h3[n]+' | Seoksoo Ko';document.querySelector('#nextProject').href='project.html?id='+((id+1)%projects.length)}document.querySelector('#language').onclick=()=>{lang=lang==='ko'?'en':'ko';localStorage.setItem('portfolio-lang',lang);render()};render();
+</script></body></html>
