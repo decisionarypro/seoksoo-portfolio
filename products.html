@@ -37,7 +37,7 @@
 </footer>
 <script>
   const languageButton = document.querySelector('#lang');
-  let language = localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'ko';
+  let language = (['ko', 'en'].includes(localStorage.getItem('portfolio-lang')) ? localStorage.getItem('portfolio-lang') : /^ko(?:-|$)/i.test(navigator.language || '') ? 'ko' : 'en');
 
   function renderLanguage() {
     document.documentElement.lang = language;

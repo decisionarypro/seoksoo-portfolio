@@ -49,7 +49,7 @@ const previous = document.querySelector('#prev');
 const next = document.querySelector('#next');
 const languageButton = document.querySelector('#lang');
 let selected = 0;
-let language = localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'ko';
+let language = (['ko', 'en'].includes(localStorage.getItem('portfolio-lang')) ? localStorage.getItem('portfolio-lang') : /^ko(?:-|$)/i.test(navigator.language || '') ? 'ko' : 'en');
 const markers = jobs.map((job, i) => {
   const button = document.createElement('button');
   button.type = 'button';
