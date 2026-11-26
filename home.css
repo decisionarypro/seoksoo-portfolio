@@ -208,3 +208,59 @@ header { border-bottom: 1px solid #edf0f3; }
   .work-style { padding-block: 32px; }
   .work-style-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
 }
+
+.card .project-role { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: #255c87; }
+.projects-more { display: flex; justify-content: center; margin-top: 28px; }
+.more-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border: 1px solid #acbdca; border-radius: 6px; color: #183a57; font-weight: 600; }
+.more-button:hover { background: #eef4f8; }
+.products-intro { padding: 48px 0 28px; }
+.products-intro h1 { margin: 12px 0 8px; }
+.products-intro p { max-width: 65ch; color: var(--quiet); }
+.products-back { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.products-grid { padding-bottom: 64px; }
+.site-footer { padding: 24px clamp(24px, 4vw, 64px); }
+.footer-inner { display: flex; justify-content: flex-end; }
+.site-footer nav { gap: 12px 24px; }
+.site-footer a { min-height: 36px; letter-spacing: .05em; font-size: 12px; font-weight: 600; }
+
+.intro .hero-positioning { font-size: clamp(16px, 2.2vw, 19px); color: var(--ink); }
+.hero-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid #255c87;
+  border-radius: 6px;
+  background: #255c87;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hero-contact:hover { background: #183e60; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+.hero-actions .hero-contact { margin-top: 0; }
+.hero-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.hero-secondary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+.hero-secondary a:hover { text-decoration: underline; }
+.work-style, .timeline-section { background: #fff; border-block: 0; }
+.work-style { margin-bottom: 0; padding-block: 48px 36px; }
+.timeline-section { padding-block: 40px 64px; }
+@media (max-width: 720px) {
+  .work-style { padding-block: 36px 24px; }
+  .timeline-section { padding-block: 32px 48px; }
+}
