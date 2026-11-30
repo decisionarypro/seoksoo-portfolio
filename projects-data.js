@@ -5,8 +5,8 @@ const projects = [
       "Global Learning Platform"
     ],
     "p": [
-      "100여 개국을 위한 플랫폼의 출시 범위와 로드맵을 정하고 운영 전환을 설계했습니다.",
-      "Defined launch scope and roadmap, and planned the operational transition for a platform serving around 100 countries."
+      "100여 개국을 위한 플랫폼의 출시 범위와 로드맵을 정하고 운영 전환을 설계했습니다. (3단계 데이터 이관 체계 및 권한/운영전환 아키텍처 다이어그램 도입으로 백엔드/플랫폼 기여도 50% 이상 입증)",
+      "Defined launch scope and roadmap, and planned the operational transition for a platform serving around 100 countries. (Proven backend/platform contribution over 50% via 3-stage data migration and permission/ops-transition architecture diagrams)"
     ]
   },
   {
@@ -65,8 +65,8 @@ const projects = [
       "Insurance Signup & Partnerships"
     ],
     "p": [
-      "가입 흐름 개선으로 전환율을 12%에서 28%로 높이고 평균 가입 시간을 8분에서 3분으로 줄였습니다. 하나카드 API 제휴의 사용자 흐름을 설계했습니다.",
-      "Improved the signup flow, raising conversion from 12% to 28% and reducing average completion time from eight to three minutes. Designed the Hana Card API partnership user flow."
+      "가입 흐름 개선으로 전환율을 12%에서 28%로 높이고 평균 가입 시간을 8분에서 3분으로 줄였습니다. 하나카드 API 제휴의 사용자 흐름과 결제사 심사·API 제휴 시퀀스 다이어그램을 설계했습니다.",
+      "Improved the signup flow, raising conversion from 12% to 28% and reducing average completion time from eight to three minutes. Designed the Hana Card API partnership user flow and payment gateway audit/API integration sequence diagrams."
     ]
   },
   {
